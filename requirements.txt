@@ -1,0 +1,8 @@
+Flask==3.1.2
+Flask-OpenAPI3==4.2.1
+Flask-SQLAlchemy==3.1.1
+Flask-Cors==6.0.1
+Pydantic==2.11.9
+SQLAlchemy==2.0.43
+SQLAlchemy-Utils==0.42.0
+importlib-metadata==8.7.0
