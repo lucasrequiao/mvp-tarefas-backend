@@ -57,7 +57,7 @@ pip install -r requirements.txt
 
 ### 4. Execute a aplicação
 ```bash
-python app.py
+(venv)$ flask run --host 0.0.0.0 --port 5000
 ```
 
 ### 5. Acesse a documentação
@@ -90,8 +90,9 @@ python app.py
     "descricao": str,       # Descrição detalhada (opcional)
     "prazo": date,          # Data limite (opcional)
     "prioridade": str,      # "baixa", "media" ou "alta"
-    "status": str,          # "pendente", "concluida" ou "atrasada"
+    "status": str,          # "pendente", "concluida" ou "atrasada" (esta última calculada automaticamente com base no dia atual)
     "data_criacao": datetime # Data de criação (automática)
+    "data_atualizacao": datetime # Data de atualização (automática)
 }
 ```
 
@@ -151,6 +152,7 @@ CREATE TABLE tarefa (
     prioridade VARCHAR(20) DEFAULT 'media',
     status VARCHAR(20) DEFAULT 'pendente',
     data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP
+    data_atualizacao DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
@@ -173,52 +175,7 @@ CREATE TABLE tarefa (
 A API está configurada para aceitar requisições de qualquer origem (`*`). Para produção, configure as origens específicas:
 
 ```python
-CORS(app, origins=["http://localhost:3000", "https://meusite.com"])
-```
-
-## 🧪 Testes
-
-### Executar Testes (quando implementados)
-```bash
-python -m pytest tests/
-```
-
-### Cobertura de Testes
-```bash
-python -m pytest --cov=app tests/
-```
-
-## 📝 Logs
-
-### Configuração de Logs
-```python
-import logging
-logging.basicConfig(level=logging.INFO)
-```
-
-### Logs Disponíveis
-- **INFO**: Operações normais
-- **ERROR**: Erros de validação e exceções
-- **DEBUG**: Informações detalhadas (desenvolvimento)
-
-## 🚀 Deploy
-
-### Variáveis de Ambiente
-```bash
-export FLASK_ENV=production
-export FLASK_DEBUG=False
-export DATABASE_URL=sqlite:///database/db.sqlite3
-```
-
-### Docker (exemplo)
-```dockerfile
-FROM python:3.13-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-COPY . .
-EXPOSE 5000
-CMD ["python", "app.py"]
+CORS(app, origins=["http://localhost:5000"])
 ```
 
 ## 🤝 Contribuição
@@ -229,17 +186,13 @@ CMD ["python", "app.py"]
 4. Push para a branch (`git push origin feature/AmazingFeature`)
 5. Abra um Pull Request
 
-## 📄 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
-
 ## 🔗 Links Relacionados
 
-- **Frontend**: [Repositório do Frontend](<url-do-repositorio-frontend>)
+- **Frontend**: [Repositório do Frontend](<https://github.com/lucasrequiao/mvp-tarefas-frontend>)
 - **Documentação**: `http://127.0.0.1:5000/openapi`
 - **Flask**: https://flask.palletsprojects.com/
 - **SQLAlchemy**: https://www.sqlalchemy.org/
 
 ---
 
-**Desenvolvido com ❤️ usando Flask e Python**
+**Desenvolvido usando Flask e Python**
