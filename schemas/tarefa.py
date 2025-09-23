@@ -4,6 +4,8 @@ from pydantic import BaseModel, field_validator
 from typing import Optional, Literal, List
 
 class TarefaCreateSchema(BaseModel):
+    """ Define como uma tarefa será representada na criação
+    """
     titulo: str
     descricao: Optional[str] = None
     prazo: Optional[date] = None
@@ -19,6 +21,8 @@ class TarefaCreateSchema(BaseModel):
         return v
 
 class TarefaUpdateSchema(BaseModel):
+    """ Define como uma tarefa será representada na atualização
+    """
     titulo: Optional[str] = None
     descricao: Optional[str] = None
     prazo: Optional[date] = None
@@ -35,6 +39,8 @@ class TarefaUpdateSchema(BaseModel):
         return v
 
 class TarefaResponseSchema(BaseModel):
+    """ Define como uma tarefa será representada na resposta
+    """
     id: int
     titulo: str
     descricao: Optional[str]
@@ -45,17 +51,25 @@ class TarefaResponseSchema(BaseModel):
     data_atualizacao: datetime
 
 class TarefaBuscaSchema(BaseModel):
+    """ Define como uma tarefa será representada na busca. Só é necessário o ID
+    """
     id: int 
 
 class TarefaListaSchema(BaseModel):
+    """ Define como uma lista de tarefas será representada na resposta
+    """
     tarefas: List[TarefaResponseSchema]
 
 class TarefaDeletadaSchema(BaseModel):
+    """ Define como uma tarefa será representada quando for deletada
+    """
     message: str
     id: int
     titulo: str
 
 def mostra_tarefa(tarefa: Tarefa):
+    """ Define como uma tarefa será representada na resposta de acordo com TarefaResponseSchema
+    """
     return {
         "id": tarefa.id,
         "titulo": tarefa.titulo,
@@ -68,6 +82,8 @@ def mostra_tarefa(tarefa: Tarefa):
     }
 
 def mostra_tarefas(tarefas: List[Tarefa]):
+    """ Define como uma lista de tarefas será representada na resposta de acordo com TarefaListaSchema
+    """
     tarefas_list = []
     for tarefa in tarefas:
         tarefas_list.append({
