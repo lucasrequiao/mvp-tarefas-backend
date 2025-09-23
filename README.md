@@ -38,7 +38,7 @@ tarefas-backend/
 
 ### 1. Clone o repositório
 ```bash
-git clone <url-do-repositorio-backend>
+git clone <[url-do-repositorio-backend](https://github.com/lucasrequiao/mvp-tarefas-backend)>
 cd tarefas-backend
 ```
 
